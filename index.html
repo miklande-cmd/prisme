@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
-<title>Prisme+</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<title>Prisme+</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo-prisme-192.png">
 <style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:light-dark(#f4f5f7,#0d0f13);color:light-dark(#171a1f,#eef0f4)}form{width:min(340px,calc(100vw - 48px));display:grid;gap:14px}h1{margin:0;font-size:32px}h1 b{color:#e81b23}label.p{display:grid;gap:6px;font-weight:600}input[type=password]{font:inherit;padding:12px;border-radius:10px;border:1px solid #8a9099;background:light-dark(#fff,#15181e);color:inherit}label.k{display:flex;gap:10px;align-items:center;font-size:15px}label.k input{width:20px;height:20px}button{font:inherit;font-weight:600;min-height:46px;border:0;border-radius:999px;background:light-dark(#1f242b,#eef0f4);color:light-dark(#fff,#0d0f13)}p{margin:0;min-height:24px;font-size:15px}[hidden]{display:none!important}</style></head>
 <body><form id="f" hidden><h1>Prisme<b>+</b></h1><label class="p">Phrase secrète<input type="password" id="p" autocomplete="current-password" required></label><label class="k"><input type="checkbox" id="k">Rester déverrouillé sur cet appareil</label><button>Ouvrir</button><p id="m" role="status"></p></form>
 <script>
@@ -13,7 +13,7 @@
     const b = await bin, z = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(16, 28) }, key, b.slice(28));
     return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   }
-  const show = h => { document.open(); document.write(h.replace("<head>", '<head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#ffffff">')); document.close(); };
+  const show = h => { document.open(); document.write(h.replace("<head>", '<head><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo-prisme-192.png"><meta name="theme-color" content="#ffffff">')); document.close(); };
   $("f").addEventListener("submit", async e => {
     e.preventDefault(); $("m").textContent = "Ouverture…";
     try {
